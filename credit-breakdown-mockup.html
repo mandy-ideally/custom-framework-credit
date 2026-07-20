@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<title>Credit breakdown mockup</title>
+<style>
+  :root {
+    --border: #ececec;
+    --grey: #8a8a8e;
+    --pkg-bg: #f2faf6;
+    --pkg-border: #dceee3;
+    --pkg-accent: #1a7a4c;
+    --addon-bg: #fafafa;
+    --addon-border: #ececec;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    background: #fafafa;
+    margin: 0;
+    padding: 40px 16px;
+    color: #111;
+  }
+
+  .card {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .table-header {
+    display: grid;
+    grid-template-columns: 1fr 90px 100px;
+    padding: 18px 20px;
+    font-weight: 700;
+    font-size: 17px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-header span:nth-child(2),
+  .table-header span:nth-child(3) {
+    text-align: center;
+  }
+
+  .section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: var(--pkg-bg);
+    border-bottom: 1px solid var(--pkg-border);
+  }
+
+  .section.addon .section-header {
+    background: var(--addon-bg);
+    border-bottom: 1px solid var(--addon-border);
+  }
+
+  .section-title-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .info-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #dcdcdc;
+    color: #555;
+    font-size: 10px;
+    font-weight: 700;
+    font-style: normal;
+    cursor: default;
+  }
+
+  .info-icon .tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.4;
+    padding: 8px 10px;
+    border-radius: 8px;
+    width: 220px;
+    transition: opacity 0.15s ease;
+    z-index: 10;
+  }
+
+  .info-icon .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1a1a1a;
+  }
+
+  .info-icon:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .section-subtitle {
+    font-size: 12.5px;
+    color: var(--pkg-accent);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .section.addon .section-subtitle {
+    color: var(--grey);
+    font-weight: 500;
+  }
+
+  .section-total {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pkg-accent);
+    white-space: nowrap;
+  }
+
+  .section.addon .section-total {
+    color: var(--grey);
+    font-weight: 600;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 90px 100px;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .row:last-child {
+    border-bottom: none;
+  }
+
+  .row .item-name {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+
+  .row .item-sub {
+    font-size: 14px;
+    color: var(--grey);
+    margin-top: 4px;
+  }
+
+  .row .qty,
+  .row .cost {
+    text-align: center;
+    font-size: 19px;
+  }
+
+  .row .cost {
+    font-weight: 700;
+  }
+
+  .row .cost.included {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pkg-accent);
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="table-header">
+    <span>Item</span>
+    <span>Quantity</span>
+    <span>Credit cost</span>
+  </div>
+
+  <!-- Standalone: profile question, no charge -->
+  <div class="section">
+    <div class="row">
+      <div>
+        <div class="item-name">Travel or transportation service usage&hellip;</div>
+        <div class="item-sub">Profile question</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost">0</div>
+    </div>
+  </div>
+
+  <!-- Package 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-title">Credit package 1
+          <span class="info-icon">i
+            <span class="tooltip">This breakdown reflects credit pricing only. It has no effect on the order questions are asked in your study.</span>
+          </span>
+        </span>
+        <span class="section-subtitle">3 metrics for the price of 2</span>
+      </div>
+      <span class="section-total">2 credits total</span>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Open ended</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost included">Included</div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Desire</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost included">Included</div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Purchase intent</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost included">Included</div>
+    </div>
+  </div>
+
+  <!-- Package 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-title">Credit package 2
+          <span class="info-icon">i
+            <span class="tooltip">This breakdown reflects credit pricing only. It has no effect on the order questions are asked in your study.</span>
+          </span>
+        </span>
+        <span class="section-subtitle">3 metrics for the price of 2</span>
+      </div>
+      <span class="section-total">2 credits total</span>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Open end q2</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost included">Included</div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Test metrix</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost included">Included</div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Distinctiveness</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost included">Included</div>
+    </div>
+  </div>
+
+  <!-- Additional questions, priced individually -->
+  <div class="section addon">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-title">Individually priced</span>
+        <span class="section-subtitle">Not part of a credit package</span>
+      </div>
+      <span class="section-total">1 credit each</span>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Open end q3</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost">1</div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="item-name">Custom Innovation Test</div>
+        <div class="item-sub">Asked per stimulus</div>
+      </div>
+      <div class="qty">1</div>
+      <div class="cost">1</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
